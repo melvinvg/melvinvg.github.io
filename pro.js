@@ -1,6 +1,6 @@
 // the professional page: works.js as an exhibition on paper. The frame at the top opens from 9:16 to 16:9 while you scroll, the table of contents plays one cut per category, and every work is shown whole: nothing runs off the side of the window
 const phone = matchMedia("(max-width: 860px)");
-const video = ([id, title, shape = "9/16"]) => `<li style="--r:${ratio(shape).toFixed(4)}"><button type="button" data-open="${id}"><span class="shot"><video muted loop playsinline preload="none" poster="preview/${id}.jpg" data-loop="preview/${id}.mp4" aria-hidden="true"></video></span><b>${esc(title)}</b><small><i>${shape.replace("/", ":")}</i><i>${LENGTH[id]}</i></small></button></li>`;
+const video = ([id, title, shape = "9/16"]) => `<li style="--r:${ratio(shape).toFixed(4)}"><button type="button" data-open="${id}"><span class="shot"><video muted loop playsinline preload="none" data-poster="preview/${id}.jpg" data-loop="preview/${id}.mp4" aria-hidden="true"></video></span><b>${esc(title)}</b><small><i>${shape.replace("/", ":")}</i><i>${LENGTH[id]}</i></small></button></li>`;
 const row = tiles => `<ul class="row" style="--sum:${tiles.reduce((n, t) => n + ratio(t[2]), 0).toFixed(3)};--n:${tiles.length}">${tiles.map(video).join("")}</ul>`;
 const wall = ([part, key]) => `<p class="set">${esc(part)}</p><ul class="wall">${PHOTOS[key].map((r, n) => `<li style="--r:${r}"><button type="button" data-open="photo/${key}-${n + 1}"><span class="shot"><img src="photo/${key}-${n + 1}.jpg" loading="lazy" alt="${esc(part)}, picture ${n + 1}"></span></button></li>`).join("")}</ul>`;
 const wide = t => t[2] === WIDE, pairs = tiles => tiles.flatMap((t, i) => i % 2 ? [] : [tiles.slice(i, i + 2)]);
@@ -18,6 +18,10 @@ $("#work").innerHTML = WORLDS.map(w => `
   <section class="cat" id="${w.id}">
     <div class="grid head"><div><h2>${esc(w.name)}</h2><p>${esc(w.who)}</p></div>${w.logo ? `<img src="img/ink-${w.id}.png" alt="">` : ""}</div>${inside(w)}
   </section>`).join("");
+
+// a cover is fetched when its video comes near: all of them at once held up the opening film for seconds on a first visit
+const covers = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting}) => { if (isIntersecting) { v.poster = v.dataset.poster; covers.unobserve(v); } }), {rootMargin: "1500px"});
+all("[data-poster]").forEach(v => covers.observe(v));
 
 // the frame that opens: upright beside the headline on a laptop, lying down below it on a phone. The footage stays in the middle of the opening
 const hero = $(".hero"), pane = $(".pane"), lead = $("#lead");
