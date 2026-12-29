@@ -19,14 +19,13 @@ $("#work").innerHTML = WORLDS.map(w => `
     <div class="grid head"><div><h2>${esc(w.name)}</h2><p>${esc(w.who)}</p></div>${w.logo ? `<img src="img/ink-${w.id}.png" alt="">` : ""}</div>${inside(w)}
   </section>`).join("");
 
-// a cover is fetched when its video comes near: all of them at once held up the opening film for seconds on a first visit
-const covers = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting}) => { if (isIntersecting) { v.poster = v.dataset.poster; covers.unobserve(v); } }), {rootMargin: "1500px"});
-all("[data-poster]").forEach(v => covers.observe(v));
-
 // the frame that opens: upright beside the headline on a laptop, lying down below it on a phone. The footage stays in the middle of the opening
 const hero = $(".hero"), pane = $(".pane"), lead = $("#lead");
 const FORMATS = [[.68, "9:16", "1080 × 1920"], [.9, "4:5", "1080 × 1350"], [1.16, "1:1", "1080 × 1080"], [1.55, "4:3", "1440 × 1080"], [99, "16:9", "1920 × 1080"]];
 lead.poster = `img/${phone.matches ? "tall" : "open"}.jpg`; lead.dataset.loop = `img/${phone.matches ? "tall" : "open"}.mp4`;
+// a cover is fetched when its video comes near, the rest once the opening film has enough: all 85 at once held the film up for seconds on a first visit
+const cover = v => { v.poster = v.dataset.poster; covers.unobserve(v); }, covers = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && cover(e.target)), {rootMargin: "1500px"});
+all("[data-poster]").forEach(v => covers.observe(v)); lead.addEventListener("canplaythrough", () => all("[data-poster]").forEach(cover), {once: true});
 const aperture = () => {
   const small = phone.matches, box = (small ? $(".track") : hero).getBoundingClientRect(), W = pane.offsetWidth, H = pane.offsetHeight;
   const t = calm ? 1 : Math.min(1, Math.max(0, ((small ? 116 : 0) - box.top) / (small ? (box.height - H) * .75 : box.height - innerHeight * 1.3))), q = 1 - t * t * (3 - 2 * t);
