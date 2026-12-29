@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melvin’s Portfolio | Video editor</title>
+<meta name="description" content="Portfolio of Melvin Vidersha Gunawan, video editor in Jakarta: brand videos, event recaps, social videos, wedding films and photographs.">
+<meta name="theme-color" content="#f2efe8">
+<link rel="icon" href="img/icon-pro.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&amp;display=swap">
+<link rel="stylesheet" href="pro.css">
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="#top">Melvin Vidersha Gunawan <small>Video editor</small></a>
+  <a class="now" id="now" href="#contents" hidden></a>
+  <nav aria-label="Page"><a href="#about">About</a><a href="#contents">My work</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="stage">
+      <div class="say">
+        <h1>Melvin’s<br>Portfolio</h1>
+        <p>Video editor since 2019, based in Jakarta.</p>
+        <a class="btn" href="#contents">See my work</a>
+      </div>
+      <p class="hint" aria-hidden="true">Scroll down</p>
+      <div class="track">
+        <figure class="frame">
+          <div class="rule" aria-hidden="true"><small id="format">9:16</small></div>
+          <div class="pane"><video id="lead" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <figcaption><span>Clips from my projects</span><button type="button" class="link" data-open="showreel-2">Play showreel (3:56)</button></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="about grid" id="about">
+    <figure class="me"><div class="shot"><img src="img/melvin.jpg" width="900" height="1200" alt="Melvin Vidersha Gunawan"></div><figcaption><span>Melvin Vidersha Gunawan</span><small>Jakarta</small></figcaption></figure>
+    <div class="bio">
+      <p class="lead">I am a creative professional with experience in video editing, videography, photography, and multimedia content production.</p>
+      <p>I have experience in handling end-to-end visual production, from creative development and filming to post-production and motion graphics.</p>
+      <dl>
+        <div><dt>Education</dt><dd>Bachelor's degree in Television and Film, Padjadjaran University, 2019 to 2024</dd></div>
+        <div><dt>Software</dt><dd>Premiere Pro, After Effects, CapCut, Photoshop, Lightroom, Canva</dd></div>
+      </dl>
+    </div>
+    <ul class="facts">
+      <li><b>200+</b><small>Projects</small><span>Since 2019</span></li>
+      <li><b>130+</b><small>Videos in 6 months</small><span>Buzzle</span></li>
+      <li><b>48</b><small>Videos in 2 months</small><span>Jakarta Muslim Fashion Week 2026</span></li>
+      <li><b>1M+</b><small>Views</small><span>One video for DMK</span></li>
+    </ul>
+    <h2>Work experience</h2>
+    <table>
+      <thead><tr><th scope="col">Company</th><th scope="col">Position</th><th scope="col">Description</th><th scope="col">Period</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><img src="img/ink-buzzle.png" width="264" height="64" alt="Buzzle"></th><td>Video editor intern</td><td>Digital ads, branded content and corporate communications</td><td><small>May to Nov 2026</small></td></tr>
+        <tr><th scope="row"><img src="img/ink-pio.png" width="314" height="104" alt="PIO Digital"></th><td>Freelance video editor</td><td>Video projects for client brands including PAMA, WINCheez and Jakarta Muslim Fashion Week</td><td><small>Oct 2025 to May 2026</small></td></tr>
+        <tr><th scope="row"><img src="img/ink-fore.png" width="257" height="88" alt="Fore Coffee"></th><td>Multimedia intern</td><td>Photo and video assets for social media, marketing campaigns and new store openings</td><td><small>Aug to Nov 2024</small></td></tr>
+        <tr><th scope="row"><img src="img/ink-urban.png" width="85" height="112" alt="Urban Radio Bandung"></th><td>Graphic design intern</td><td>Graphic design, motion graphic videos and edited videos for Instagram</td><td><small>Nov 2022 to Feb 2023</small></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="index grid" id="contents">
+    <h2>My work</h2>
+    <ol id="toc"></ol>
+    <a class="peek" id="peek" href="#graduation" tabindex="-1" aria-hidden="true"><video id="reel" muted loop playsinline preload="none" poster="img/index.jpg" data-loop="img/index.mp4"></video><b></b><span></span></a>
+  </section>
+
+  <div id="work"><noscript><p>Turn on JavaScript to see the videos.</p></noscript></div>
+
+  <section class="end" id="contact">
+    <div class="meet">
+      <h2 aria-label="Contact me"><span>Contact</span> <span>me</span></h2>
+      <img src="img/duduk.webp" width="740" height="1400" alt="Melvin sitting on a red chair">
+      <ul class="do">
+        <li><a class="btn full" href="https://wa.me/6281321424112" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><small>WhatsApp</small> <b>+62 813-2142-4112</b></a></li>
+        <li><a class="btn" href="mailto:melvingunawan@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3.5" width="22" height="17" rx="2.5"/><path d="m2 5.5 10 8 10-8"/></svg><small>Email</small> <b>melvingunawan@gmail.com</b></a></li>
+        <li><a class="btn" href="https://instagram.com/melvin_vg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6"/><circle cx="12" cy="12" r="5.1"/><circle cx="18.2" cy="5.8" r="1.4" fill="currentColor" stroke="none"/></svg><small>Instagram</small> <b>@melvin_vg</b></a></li>
+      </ul>
+    </div>
+    <p class="up"><a href="#top">Back to top</a></p>
+  </section>
+</main>
+
+<dialog id="player" aria-labelledby="p-name">
+  <div class="p-top"><h2 id="p-name"></h2><button type="button" id="p-close">Close</button></div>
+  <video id="p-video" controls playsinline></video>
+  <img id="p-photo" alt="" hidden>
+  <div class="p-parts" id="p-parts"></div>
+</dialog>
+<script src="photos.js"></script>
+<script src="clips.js"></script>
+<script src="works.js"></script>
+<script src="pro.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
