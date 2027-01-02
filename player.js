@@ -1,8 +1,8 @@
 // silent loops run only while they are on screen, and not at all when the visitor asks for less motion
 if (!calm) {
   const seen = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting}) => {
-    if (!isIntersecting) return v.pause();
-    v.src ||= v.dataset.loop; v.play().catch(() => {});
+    clearTimeout(v.wait); if (!isIntersecting) return v.pause();
+    v.wait = setTimeout(() => { v.src ||= v.dataset.loop; v.play().catch(() => {}); }, 200);   // a jump to a category flies past all the others: without the wait it fetched 80 loops
   }), {rootMargin: "120px"});
   all("[data-loop]").forEach(v => seen.observe(v));
 }
