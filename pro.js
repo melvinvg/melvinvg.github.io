@@ -13,10 +13,11 @@ const inside = w => {
       <div>${isWall(rows[0]) ? rows.map(wall).join("") : (rows.flat().every(wide) ? pairs(rows.flat()) : rows).map(row).join("")}</div>
     </div>`).join("");
 };
-$("#toc").innerHTML = WORLDS.map(w => `<li><a class="go" href="#${w.id}"><b>${esc(w.name)}</b></a><p>${w.stages.length > 1 ? w.stages.map(([name]) => `<a href="#${w.id}-${slug(name)}">${esc(name)}</a>`).join(", ") : esc(w.who)}</p></li>`).join("");
+$("#toc").innerHTML = WORLDS.map(w => `<li><a href="#${w.id}">${esc(w.name)}</a></li>`).join("");
 $("#work").innerHTML = WORLDS.map(w => `
   <section class="cat" id="${w.id}">
-    <div class="grid head"><div><h2>${esc(w.name)}</h2><p>${esc(w.who)}</p></div>${w.logo ? `<img src="img/ink-${w.id}.png" alt="">` : ""}</div>${inside(w)}
+    <div class="grid head"><div><h2>${esc(w.name)}</h2>${w.who ? `<p>${esc(w.who)}</p>` : ""}</div>${w.logo ? `<img src="img/ink-${w.id}.png" alt="">` : ""}${partLinks(w) && `<p class="jump">${partLinks(w)}</p>`}</div>${inside(w)}
+    <p class="back"><a class="btn" href="#toc">Back to all categories</a></p>
   </section>`).join("");
 
 // the frame that opens: upright beside the headline on a laptop, lying down below it on a phone. The footage stays in the middle of the opening
@@ -40,7 +41,7 @@ const reel = $("#reel"), rows = [...all("#toc li")], peek = $("#peek"); let cue 
 const follow = () => {
   const len = reel.duration / rows.length, t = reel.currentTime, n = hold >= 0 ? hold : Math.min(rows.length - 1, Math.floor(t / len) || 0);
   if (hold >= 0 && len && !reel.seeking && (t < hold * len || t > (hold + 1) * len - .1)) reel.currentTime = hold * len + .02;   // turns back just before the next cut would show
-  if (n !== cue) { cue = n; rows.forEach((li, i) => li.classList.toggle("on", i === n)); const w = WORLDS[n]; peek.href = `#${w.id}`; peek.querySelector("b").textContent = w.name; peek.querySelector("span").textContent = w.who; }
+  if (n !== cue) { cue = n; rows.forEach((li, i) => li.classList.toggle("on", i === n)); const w = WORLDS[n]; peek.href = `#${w.id}`; peek.querySelector("b").textContent = w.name; peek.querySelector("span").textContent = w.stages.map(([name]) => name).join(", "); }
   if (!reel.paused) requestAnimationFrame(follow);
 };
 reel.addEventListener("play", follow); follow();

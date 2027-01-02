@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melvin VG, video editor</title>
+<meta name="description" content="Portfolio of Melvin Vidersha Gunawan, video editor since 2019: Buzzle, PIO Digital, Fore Coffee, Urban Radio, events, weddings, short movies, motion graphics and photos.">
+<meta name="theme-color" content="#1a1626">
+<link rel="icon" href="img/m-wave1.png">
+<link rel="preload" href="fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="menu" id="top">
+  <div class="clouds"></div><div class="hills"></div><div class="ground"></div>
+  <div class="menu-mid">
+    <h1><img class="px" src="img/board-web.png" width="268" height="104" alt="Melvin portfolio"></h1>
+    <p>Video editor since 2019</p>
+    <ul>
+      <li><button type="button" data-open="showreel-2">Play showreel</button></li>
+      <li><a href="#about">About me</a></li>
+      <li><a href="#contents">See my work</a></li>
+      <li><a href="#contact">Contact me</a></li>
+    </ul>
+  </div>
+  <div class="pipe" aria-hidden="true"><i class="hero"></i></div>
+</header>
+
+<nav aria-label="Categories"></nav>
+
+<main>
+  <section class="about" id="about">
+    <div class="bio">
+      <div class="hi">
+        <div class="me"><img src="img/melvin.jpg" width="660" height="880" alt="Melvin Vidersha Gunawan"><i class="hero" aria-hidden="true"></i></div>
+        <div><h2>Hi, I'm Melvin</h2>
+        <p>Melvin Vidersha Gunawan</p>
+        <dl><div><dt>Age</dt><dd>26</dd></div><div><dt>Degree</dt><dd>TV and film, Unpad, 2024</dd></div><div><dt>Editor since</dt><dd>2019</dd></div><div><dt>Projects</dt><dd>200+</dd></div></dl></div>
+      </div>
+      <ol>
+        <li><img class="px" src="img/t-buzzle.png" width="104" height="31" alt="Buzzle"><span>Video editor intern<small>May to Nov 2026</small></span></li>
+        <li><img class="px" src="img/t-pio.png" width="70" height="86" alt="PIO Digital"><span>Freelance video editor<small>Oct 2025 to May 2026</small></span></li>
+        <li><img class="px" src="img/t-fore.png" width="70" height="86" alt="Fore"><span>Multimedia intern<small>Aug to Nov 2024</small></span></li>
+        <li><img class="px" src="img/t-urban.png" width="91" height="32" alt="Urban Radio Bandung"><span>Graphic design intern<small>Nov 2022 to Feb 2023</small></span></li>
+      </ol>
+      <ul class="tools" aria-label="Tools">
+        <li><img class="px" src="img/b-pr.png" width="22" height="22" alt="">Premiere Pro</li><li><img class="px" src="img/b-ae.png" width="22" height="22" alt="">After Effects</li><li><img class="px" src="img/b-capcut.png" width="22" height="22" alt="">CapCut</li><li><img class="px" src="img/t-camera.png" width="92" height="70" alt="">Sony A7 II</li>
+      </ul>
+    </div>
+    <div class="room">
+      <video muted loop playsinline preload="none" poster="preview/showreel-2.jpg" data-loop="preview/showreel-2.mp4" aria-hidden="true"></video>
+      <img class="px" src="img/room.png" width="680" height="392" loading="lazy" alt="Pixel room with an old TV that plays the showreel, and the logos of PIO Digital, Buzzle, Fore and Urban Radio Bandung on the wall">
+      <button type="button" data-open="showreel-2">Play showreel</button>
+    </div>
+  </section>
+
+  <section class="contents" id="contents">
+    <h2>My work</h2>
+    <ol id="toc"></ol>
+  </section>
+
+  <div id="work"><noscript><p>Turn on JavaScript to see the videos.</p></noscript></div>
+
+  <section class="boss" id="contact">
+    <div class="hall"></div>
+    <div class="talk">
+      <h2>Got a video to edit?</h2>
+      <ul>
+        <li><a href="https://wa.me/6281321424112" target="_blank" rel="noopener"><img class="px" src="img/c-wa.png" width="16" height="16" alt=""><span>WhatsApp<small>0813 2142 4112</small></span></a></li>
+        <li><a href="mailto:melvingunawan@gmail.com"><img class="px" src="img/c-mail.png" width="16" height="16" alt=""><span>Email<small>melvingunawan@gmail.com</small></span></a></li>
+        <li><a href="https://instagram.com/melvin_vg" target="_blank" rel="noopener"><img class="px" src="img/c-ig.png" width="16" height="16" alt=""><span>Instagram<small>@melvin_vg</small></span></a></li>
+      </ul>
+    </div>
+    <div class="fight">
+      <p id="hp" aria-live="polite">Revisi</p>
+      <button type="button" id="boss"><img class="px" src="img/boss-idle.png" width="216" height="206" alt="Hit the final boss, Revisi"></button>
+      <i class="hero" aria-hidden="true"></i>
+    </div>
+  </section>
+</main>
+
+<dialog id="player" aria-labelledby="p-name">
+  <div class="p-top"><h2 id="p-name"></h2><button type="button" id="p-close">Close</button></div>
+  <video id="p-video" controls playsinline></video>
+  <img id="p-photo" alt="" hidden>
+  <div class="p-parts" id="p-parts"></div>
+</dialog>
+<script src="photos.js"></script>
+<script src="works.js"></script>
+<script src="app.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

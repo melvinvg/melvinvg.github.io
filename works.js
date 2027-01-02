@@ -1,9 +1,9 @@
-// Shared by the 8-bit page (index.html, app.js) and the professional page (pro.html, pro.js): every video and photo, in the categories of the Canva portfolio. A world = one category; a stage = one part of it: [name, for whom, row, row ...];
+// Shared by the 8-bit page (index.html, app.js) and the professional page (pro.html, pro.js): every video and photo, in the categories of the Canva portfolio. A world = one category (who = his job there, only for the employers); a stage = one part of it: [name, for whom, row, row ...];
 // a row = tiles that share one height; a tile = [id, title, shape]: media/<id>.mp4 is the video, preview/<id>.mp4 its silent loop. Shapes: 9/16 unless given.
 // A row [label, key] is a photo wall instead: photo/<key>-<n>.jpg, shapes in photos.js. wall and floor pick the pixel art, end = the lowest colour of the sky.
 const WIDE = "16/9", POST = "4/5", SQUARE = "1/1";
 const WORLDS = [
-  {id: "graduation", name: "Graduation", who: "Graduation films", photos: "graduation", hero: "g0", wall: 0, floor: 0, end: "#e4f6ff", stages: [
+  {id: "graduation", name: "Graduation", photos: "graduation", hero: "g0", wall: 0, floor: 0, end: "#e4f6ff", stages: [
     ["", "",
       [["grad-1", "Unpad"], ["grad-2", "Ikopin"], ["grad-3", "ITB"]],
       [["grad-4", "Secapa AD", WIDE], ["grad-5", "IPDN", WIDE]]]]},
@@ -42,35 +42,35 @@ const WORLDS = [
       [["urban-1", "Lokasi Urban"], ["urban-2", "Earphones"], ["urban-3", "Indo Playlist Cup"], ["urban-4", "FYD school event"], ["urban-5", "Field report"]],
       [["urban-6", "On air", WIDE]]],
     ["Graphics", "", ["Instagram feed designs", "urban"]]]},
-  {id: "product", name: "Product", who: "Ads and product videos", photos: "product", hero: "g9", wall: 0, floor: 3, end: "#f0fff4", stages: [
+  {id: "product", name: "Product", photos: "product", hero: "g9", wall: 0, floor: 3, end: "#f0fff4", stages: [
     ["Planet Fashion", "Clothing videos",
       [["planet-1", "Tees"], ["planet-2", "Redcable"], ["planet-3", "Varsity"]]],
     ["Glad 2 Glow", "Beauty ads",
       [["g2g-1", "IG ad"], ["g2g-2", "KOL re-edit", SQUARE]]],
     ["Kochaus Kitchen", "Kitchen studio",
       [["kochaus-1", "Kochaus Kitchen"]]]]},
-  {id: "motion", name: "Motion graphic", who: "Event motion for tech communities", hero: "g10", wall: 3, floor: 0, end: "#ffd940", stages: [
+  {id: "motion", name: "Motion graphic", hero: "g10", wall: 3, floor: 0, end: "#ffd940", stages: [
     ["BWAI 2025", "Build with AI, GDG Bandung",
       [["bwai-1", "Opener", WIDE], ["bwai-2", "Coming soon", POST], ["bwai-3", "Last call", POST]]],
     ["Google I/O Extended 2025", "With DevFest, both for GDG Bandung",
       [["io-1", "Google I/O Extended"], ["devfest-1", "DevFest Bandung", WIDE]]],
     ["Infinite Creative", "Sample edit",
       [["infinite-1", "Sample edit"]]]]},
-  {id: "weddings", name: "Pre-weddings", who: "Pre-wedding and engagement films", hero: "g12", wall: 2, floor: 2, end: "#ffeadc", stages: [
+  {id: "weddings", name: "Pre-weddings", hero: "g12", wall: 2, floor: 2, end: "#ffeadc", stages: [
     ["", "",
       [["prewed-2", "Raisha & Oleksandr", WIDE], ["prewed-1", "Vanya & Imam", WIDE]],
       [["prewed-3", "Feby & Afif", WIDE], ["dila-1", "Dila & Arif, engagement", WIDE]]]]},
-  {id: "movies", name: "Short movies", who: "Class films for FK Unpad, and a tourism ambassador film", hero: "g14", wall: 2, floor: 2, end: "#ffe0a0", stages: [
+  {id: "movies", name: "Short movies", hero: "g14", wall: 2, floor: 2, end: "#ffe0a0", stages: [
     ["", "",
       [["fk18-1", "Video Angkatan FK 2018", WIDE], ["fk19-1", "Video Angkatan FK 2019", WIDE]],
       [["mahu-1", "Video Angkatan FK 2020: MAHU", WIDE], ["duta-1", "Duta Pariwisata Jawa Barat 2026", WIDE]]]]},
-  {id: "campaign", name: "Brand's campaign", who: "Campaign films", hero: "g15", wall: 0, floor: 0, end: "#fff0b0", stages: [
+  {id: "campaign", name: "Brand's campaign", hero: "g15", wall: 0, floor: 0, end: "#fff0b0", stages: [
     ["", "",
       [["brew-1", "Brewspace #konekinpeople", WIDE], ["shopee-1", "Shopee x Intresse", WIDE]]]]},
-  {id: "events", name: "Event videos", who: "Recaps for other clients", hero: "g16", wall: 1, floor: 1, end: "#ff6a9a", stages: [
+  {id: "events", name: "Event videos", hero: "g16", wall: 1, floor: 1, end: "#ff6a9a", stages: [
     ["", "",
       [["kpu-1", "KPU two-day recap", WIDE], ["jamu-1", "Acaraki Jamu Festival"]]]]},
-  {id: "photos", name: "Photos", who: "Stage, graduation and product photography", hero: "g18", wall: 0, floor: 1, end: "#d8ecec", stages: [
+  {id: "photos", name: "Photos", hero: "g18", wall: 0, floor: 1, end: "#d8ecec", stages: [
     ["Stage photography", "", ["Pesta Rakyat Komunikasi 2022", "prk"], ["Synchronize Festival 2023", "synchronize"], ["Social Chic 2025", "socialchic"]],
     ["Graduation", "", ["UNPAD, UPI, ITB, Telkom & more", "campus"], ["Universitas Padjadjaran", "unpad"], ["Universitas Pendidikan Indonesia", "upi"], ["Institut Teknologi Bandung", "itb"], ["Telkom University", "telkom"]],
     ["Product", "", ["Planet Fashion", "planet"], ["Menu Warkop Darin", "warkop"], ["Miasso Sosis", "miasso"]]]}];
@@ -83,6 +83,7 @@ const $ = s => document.querySelector(s), all = s => document.querySelectorAll(s
 
 const ratio = shape => { const [a, b] = (shape || "9/16").split("/"); return a / b; };
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const partLinks = w => w.stages.map(([name]) => name && `<a href="#${w.id}-${slug(name)}">${esc(name)}</a>`).join("");
 
 const tile = ([id, title, shape]) => `
         <li style="--r:${ratio(shape).toFixed(4)}"${shape ? ' class="big"' : ""}><button type="button" data-open="${id}">
